@@ -1,0 +1,261 @@
+{
+  "seo": {
+    "title": "Daeryeon Choi | Backend Engineer",
+    "description": "Portfolio of Daeryeon Choi, a backend engineer who has developed education platforms, online communities, and real-time ECG monitoring services with Java and Kotlin."
+  },
+  "header": {
+    "skip": "Skip to content",
+    "home": "Back to the top of Daeryeon Choi’s portfolio",
+    "menu": "Main menu",
+    "language": "Choose language",
+    "projects": "Projects",
+    "experience": "Experience",
+    "awards": "Awards",
+    "skills": "Skills",
+    "print": "Print résumé"
+  },
+  "overview": {
+    "name": "Daeryeon Choi",
+    "intro": [
+      "I build real-time backends in Java and Kotlin",
+      "and reduce data processing bottlenecks."
+    ],
+    "viewProjects": "View projects",
+    "viewExperience": "View experience",
+    "artAlt": "Illustration of a server architecture with application, stream processing, and storage layers",
+    "metricsLabel": "Key engineering results",
+    "metrics": [
+      {
+        "value": "300",
+        "unit": "ms",
+        "before": "was 10 min",
+        "label": "Query time for 600,000 member records"
+      },
+      {
+        "value": "2.8",
+        "unit": "s",
+        "before": "was 60 s",
+        "label": "Time to export 60,000 rows to Excel"
+      },
+      {
+        "value": "200",
+        "unit": "/day",
+        "label": "IssueTown items summarized by an LLM"
+      }
+    ]
+  },
+  "projects": {
+    "title": "Selected projects",
+    "tabs": "Project type",
+    "work": "Work",
+    "personal": "Personal",
+    "detail": "View details",
+    "openSite": "– opens in a new window",
+    "close": "Close project details",
+    "items": {
+      "ecg": {
+        "title": "Real-Time ECG Monitoring Service",
+        "meta": "MediFarmSoft · Oct 2026 – Present",
+        "summary": "I am developing the backend that delivers ECG waveforms and arrhythmia alarms collected by mobile gateways to clinicians’ browsers in real time.",
+        "illustrationAlt": "Sample ECG waveform on a grid",
+        "details": [
+          [
+            "Service",
+            "Mobile gateways collect ECG waveforms recorded by long-term Holter monitors, and clinicians can view them in real time through a web viewer."
+          ],
+          [
+            "Real-time waveform processing",
+            "I am designing real-time processing of ECG waveforms for display in the clinicians’ web viewer."
+          ],
+          [
+            "Gateway replacement",
+            "I am designing support for replacing a gateway during a Holter study."
+          ],
+          [
+            "Real-time alarm delivery",
+            "I developed the feature that displays physiological alarms from Holter studies in the web viewer in real time."
+          ],
+          [
+            "Preserving alarm order within each study",
+            "The backend publishes alarms from each Holter study in the order it receives them. If publishing is delayed for one study, alarms from other studies continue to be processed. I wrote tests to verify this behavior."
+          ],
+          [
+            "Handling delayed alarms",
+            "The backend retries alarms that fail to publish and discards outdated ones. This prevents a burst of stale alarms when service resumes after an outage."
+          ]
+        ]
+      },
+      "issue": {
+        "title": "IssueTown",
+        "meta": "Freewilling · Mar 2025 – May 2025",
+        "summary": "I automated content summarization for an online community focused on political issues. It had about 17,000 monthly active users.",
+        "illustrationAlt": "Illustration of several documents being condensed into a one-page summary",
+        "details": [
+          [
+            "Service",
+            "A community for reading about and discussing political issues. It had about 17,000 monthly active users."
+          ],
+          [
+            "Backend development",
+            "I built the backend with Kotlin and Spring Boot and used JPA and QueryDSL to query data in MySQL."
+          ],
+          [
+            "Content summarization",
+            "I automated the summarization of about 200 items a day with an LLM. The time to summarize one item fell from 30 minutes to 2 minutes."
+          ]
+        ]
+      },
+      "samteo": {
+        "title": "Samteo 2.0",
+        "meta": "Bubblecon · Aug 2024 – Dec 2024",
+        "summary": "An education portal for teachers and students served by the Busan Metropolitan City Office of Education. I redesigned session handling to keep users signed in as servers were added or removed and integrated NAVER WORKS sign-in.",
+        "illustrationAlt": "Several servers sharing one session store",
+        "details": [
+          [
+            "Service",
+            "An education portal where teachers and students served by the Busan Metropolitan City Office of Education can access multiple edtech services in one place. Two full-stack developers built it."
+          ],
+          [
+            "Session management",
+            "I used Spring Session JDBC to preserve sessions as servers were added or removed in an autoscaling environment designed for 1,500 concurrent users. I proposed storing sessions in the database after weighing operational complexity and cost."
+          ],
+          [
+            "Single sign-on",
+            "To spare users from signing in to each connected service separately, I integrated NAVER WORKS accounts. I first implemented the integration with SAML, then switched to OIDC for the production release."
+          ],
+          [
+            "Migration to Spring Boot 3",
+            "I migrated an existing project to Java 17 and introduced Spring Boot 3. I switched the code from javax to jakarta packages and updated the Spring Security and QueryDSL configurations for the new versions."
+          ]
+        ]
+      },
+      "alpha": {
+        "title": "AlphaCampus",
+        "meta": "Bubblecon · Nov 2023 – Aug 2024",
+        "summary": "A learning management system for KIRD, a Korean institute that trains science and technology professionals. I reduced the satisfaction statistics query time from 10 minutes to 2 minutes and the Excel export time from 60 seconds to 2.8 seconds.",
+        "illustrationAlt": "Illustration of a bar chart and an Excel spreadsheet side by side",
+        "details": [
+          [
+            "Service",
+            "A science and technology learning platform used by about 1,500 people a day. As one of five backend developers, I built and operated a GraphQL API based on Netflix DGS."
+          ],
+          [
+            "Statistics queries",
+            "I changed the pivot query for satisfaction statistics to join courses, enrollments, and surveys in that order and fetch only enrollment records from the required date range. Processing time fell from 10 minutes to 2 minutes."
+          ],
+          [
+            "Large Excel exports",
+            "I changed the export to reuse Apache POI cell styles instead of creating a new style object for each cell. This reduced the time to export 60,000 rows to Excel from 60 seconds to 2.8 seconds."
+          ]
+        ]
+      },
+      "step": {
+        "title": "STEP 2.0",
+        "meta": "Bubblecon · Aug 2022 – Sep 2023",
+        "summary": "A vocational training content management system for KOREATECH. I reduced the time for a query against 600,000 member records from 10 minutes to 300 ms.",
+        "illustrationAlt": "Three-dimensional illustration of a database query",
+        "details": [
+          [
+            "Service",
+            "A system for managing course content on the vocational training platform run by KOREATECH (Korea University of Technology and Education). It was upgraded by three full-stack developers."
+          ],
+          [
+            "Member queries",
+            "I eliminated a full table scan by replacing a left join on the personal information table with an inner join. I also removed unnecessary joins. The time for a query against 600,000 member records fell from 10 minutes to 300 ms."
+          ],
+          [
+            "Platform authentication",
+            "Using the official documentation, I implemented a unified authentication flow built on OAuth 2.0 in one week."
+          ],
+          [
+            "Content management",
+            "I built a web-based file explorer for adding content, along with tools for managing courses and production companies. I also integrated the unified player and the content conversion solution."
+          ]
+        ]
+      },
+      "lucid": {
+        "title": "LucidExpert",
+        "meta": "Personal project · Jul 2025 – Nov 2026",
+        "summary": "I built and personally ran a service that connects users with experts for consultations, with chat and payments built in.",
+        "illustrationAlt": "Illustration of a real-time conversation between two people",
+        "details": [
+          [
+            "Development and operation",
+            "As a personal project, I developed a service that connects users with experts for consultations, and ran it from December 2025 to February 2026."
+          ],
+          [
+            "Chat and payments",
+            "I implemented real-time chat over STOMP and integrated PortOne to process consultation payments."
+          ],
+          [
+            "Infrastructure",
+            "I configured Nginx and Cloudflare to handle incoming requests to the service."
+          ]
+        ]
+      }
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "jobs": [
+      {
+        "date": "Oct 2026 – Present",
+        "company": "MediFarmSoft",
+        "role": "Web Team · Backend Developer",
+        "body": "I am developing the backend for a service that collects data from long-term Holter monitors and lets clinicians view ECG waveforms in real time. I implemented a real-time alarm relay that preserves the order in which alarms are received for each Holter study."
+      },
+      {
+        "date": "Mar 2025 – May 2025",
+        "company": "Freewilling",
+        "role": "IssueTown · Backend Developer",
+        "body": "Using Kotlin and Spring Boot, I developed the backend for an online community focused on political issues. I introduced an LLM, reducing the time to summarize a piece of content from 30 minutes to 2 minutes."
+      },
+      {
+        "date": "Aug 2022 – Dec 2024",
+        "company": "Bubblecon",
+        "role": "Public Education Platforms · Backend Developer",
+        "body": "I improved the performance of large-scale queries and statistical processing for education services and implemented platform-specific sign-in and external account integration."
+      }
+    ]
+  },
+  "awards": {
+    "title": "Awards",
+    "meta": ["Team award", "Backend"],
+    "rank": "2nd place",
+    "host": "Hosted by Google Developer Groups Campus Korea",
+    "project": "PSST Business Plan AI Copilot",
+    "body": [
+      "A web service for aspiring founders applying to a Korean government startup support program for the first time. After users enter a business idea, the AI asks follow-up questions to fill in missing information, finds market and competitor information and cites its sources, and drafts four PSST sections covering problem identification, feasibility, growth strategy, and team composition.",
+      "Users can then review a score out of 100 based on eight criteria along with the reasons for lost points, apply suggested improvements to the relevant paragraphs, and have the plan scored again."
+    ],
+    "roleTitle": "My contribution",
+    "role": "I connected the React front end to the team’s Node.js AI server using Java 21 and Spring Boot. I updated the scoring logic so that when the AI returns both a quotation from the draft and a missing item as reasons for deducting points, it checks both against the draft and selects the supported reason.",
+    "repo": "Project on GitHub",
+    "commit": "Backend commit",
+    "zoom": "Enlarge",
+    "close": "Close",
+    "photos": [
+      {
+        "caption": "The award-winning team",
+        "alt": "Group photo of four team members holding the second-place award board"
+      },
+      {
+        "caption": "At the award ceremony",
+        "alt": "Holding the second-place award board under the DevFest AFKATHON banner"
+      }
+    ],
+    "date": "Dec 5, 2026"
+  },
+  "skills": {
+    "title": "Skills & background",
+    "languages": "Languages · Frameworks",
+    "data": "Data · Real-Time Communication",
+    "infra": "Authentication · Infrastructure",
+    "education": "Education · Certification",
+    "degree": "Computer Engineering, Chungnam National University",
+    "certificate": "Engineer Information Processing (Korean national certification)"
+  },
+  "footer": {
+    "home": "Back to top"
+  }
+}
